@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Quizlet → Vocamo",
+  "version": "0.1.0",
+  "description": "Copy the Quizlet set you have open into a Vocamo collection.",
+  "permissions": ["activeTab", "scripting", "tabs"],
+  "host_permissions": ["https://quizlet.com/*", "https://vocamo.app/*"],
+  "action": {
+    "default_title": "Quizlet → Vocamo",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
