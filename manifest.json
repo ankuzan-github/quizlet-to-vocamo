@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Quizlet → Vocamo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Copy the Quizlet set you have open into a Vocamo collection.",
   "permissions": ["activeTab", "scripting", "tabs"],
   "host_permissions": ["https://quizlet.com/*", "https://vocamo.app/*"],

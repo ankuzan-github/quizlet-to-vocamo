@@ -257,7 +257,11 @@ async function progressScreen(state) {
   doneScreen(s);
 }
 
+const collectionUrl = (id) => `${VOCAMO}?collection=${id}`;
+
 function doneScreen(s) {
+  // Vocamo opens `?collection=<id>` only for a positive safe integer; anything else gets the plain start.
+  const id = Number.isSafeInteger(s.collectionId) && s.collectionId > 0 ? s.collectionId : null;
   const rows = [
     ['Linked to the dictionary', s.dictionary],
     ['Your own cards', s.own],
@@ -269,7 +273,10 @@ function doneScreen(s) {
     h('p', { class: 'muted' }, `Collection “${s.name}”`),
     h('ul', { class: 'stats' }, rows.map(([k, n]) => h('li', {}, h('span', {}, k), h('span', {}, String(n))))),
     s.status === 'stopped' && h('p', { class: 'note' }, 'The import stopped early, most likely at your plan limit.'),
-    h('button', { on: { click: openVocamo } }, 'Open Vocamo'),
+    id != null
+      // Always a new tab: an open Vocamo tab may hold a half-typed answer.
+      ? h('button', { on: { click: () => chrome.tabs.create({ url: collectionUrl(id) }) } }, 'Open collection')
+      : h('button', { on: { click: openVocamo } }, 'Open Vocamo'),
   );
 }
 
